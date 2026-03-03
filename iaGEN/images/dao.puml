@@ -1,0 +1,30 @@
+@startuml dao
+interface ProduitDAO {
+  + ajouterProduit(produit: Produit): void
+  + supprimerProduit(id: int): void
+  + obtenirProduit(id: int): Produit
+  + mettreAJourProduit(produit: Produit): void
+}
+
+class ProduitDAOImpl {
+  - listeProduits: List<Produit>
+  + ajouterProduit(produit: Produit): void
+  + supprimerProduit(id: int): void
+  + obtenirProduit(id: int): Produit
+  + mettreAJourProduit(produit: Produit): void
+}
+
+class Produit {
+  - id: int
+  - nom: String
+  - prix: double
+  + getId(): int
+  + getNom(): String
+  + getPrix(): double
+  + setNom(nom: String): void
+  + setPrix(prix: double): void
+}
+
+ProduitDAO <|.. ProduitDAOImpl
+ProduitDAOImpl -> Produit
+@enduml

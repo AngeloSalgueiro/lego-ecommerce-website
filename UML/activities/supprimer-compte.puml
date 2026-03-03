@@ -1,0 +1,36 @@
+@startuml supprimer-compte
+title Supprimer compte
+
+|Utilisateur|
+start
+:Accéder aux paramètres du compte;
+:Cliquer sur "Supprimer mon compte";
+
+|Système|
+:Afficher avertissement;
+note right
+    "Attention, cette action est irréversible.
+    Vos données seront effacées."
+end note
+:Demander saisie du mot de passe pour confirmer;
+
+|Utilisateur|
+:Saisir mot de passe actuel;
+:Confirmer la suppression;
+
+|Système|
+:Vérifier validité du mot de passe;
+
+if (Mot de passe correct ?) then (Non)
+    :Afficher "Mot de passe incorrect";
+    stop
+else (Oui)
+endif
+
+:Déconnecter la session;
+:Supprimer le compte;
+:Envoyer email de confirmation;
+:Afficher page d'accueil avec message "Compte supprimé";
+
+stop
+@enduml

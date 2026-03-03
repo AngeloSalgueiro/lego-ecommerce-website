@@ -1,0 +1,48 @@
+@startuml chain-of-responsability
+
+interface Handler {
+    + setNext(next: Handler): Handler
+    + handle(data: Array<Any>): Any
+}
+
+abstract AbstractHandler {
+    - next: Handler?
+    + << create >>(next: Handler?): Handler
+}
+
+class ValidateProductHandler {
+    - productModel: ProductModel
+    + << create >>(productModel: ProductModel): Handler
+}
+
+class CheckStockHandler {
+}
+
+class CreateOrderHandler {
+    - orderModel: OrderModel
+    + << create >>(orderModel: OrderModel): Handler
+}
+
+class CreateSubOrderHandler {
+    - subOrderModel: SubOrderModel
+    + << create >>(subOrderModel: SubOrderModel): Handler
+}
+
+class ProductController {
+    - productModel: ProductModel
+    - subOrderModel: SubOrderModel
+    - orderModel: OrderModel
+
+    + << create >>(): ProductController
+    + purchase(): RedirectResponse
+}
+
+AbstractHandler ..up|> Handler : << realizes >>
+
+ValidateProductHandler --up|> AbstractHandler
+CheckStockHandler --up|> AbstractHandler
+CreateOrderHandler --up|> AbstractHandler
+CreateSubOrderHandler --up|> AbstractHandler
+
+ProductController .down.> Handler : << uses >>
+@enduml

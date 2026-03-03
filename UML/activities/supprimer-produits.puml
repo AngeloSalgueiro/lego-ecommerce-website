@@ -1,0 +1,30 @@
+@startuml supprimer-produits
+title Supprimer un produit
+
+|Administrateur|
+start
+:Sélectionner un produit à supprimer;
+
+|Système|
+:Vérifier existence et dépendances;
+
+if (Produit existe ?) then (Non)
+    ' CORRECTION : Le système affiche
+    :Afficher message "Produit introuvable";
+    stop
+else (Oui)
+    :Afficher demande de confirmation;
+endif
+
+|Administrateur|
+if (Confirmer la suppression ?) then (Non)
+    |Système|
+    ' CORRECTION : Le système affiche
+    :Afficher "Opération annulée";
+    stop
+else (Oui)
+    |Système|
+    ' CORRECTION : Le système affiche
+    :Afficher "Produit supprimé avec succès";
+end
+@enduml

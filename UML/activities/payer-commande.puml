@@ -1,0 +1,33 @@
+@startuml payer-commande
+title Payer commande
+
+|Utilisateur|
+start
+:Choisir méthode de paiement;
+
+|Système|
+:Afficher formulaire sécurisé;
+
+|Utilisateur|
+repeat
+    :Saisir coordonnées bancaires;
+    :Valider la transaction;
+
+    |Système|
+    :Interroger la passerelle de paiement (Banque);
+    
+    if (Transaction validée ?) then (Oui)
+        :Générer preuve de paiement;
+        :Retourner statut **"Succès"**;
+        stop
+    else (Non)
+        :Afficher motif du refus (Fonds, Plafond, Erreur);
+        |Utilisateur|
+        :Choix : Réessayer ou Annuler ?;
+    endif
+repeat while (Réessayer ?) is (Oui)
+
+|Système|
+:Retourner statut **"Echec/Annulation"**;
+stop
+@enduml

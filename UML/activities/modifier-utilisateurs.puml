@@ -1,0 +1,40 @@
+@startuml modifier-utilisateurs
+title Modifier un utilisateur
+
+|Administrateur|
+start
+:Sélectionner un utilisateur à modifier;
+
+|Système|
+:Chercher utilisateur dans la base données;
+
+if (Utilisateur présent ?) then (Non)
+    :Afficher message "Utilisateur introuvable";
+    stop
+else (Oui)
+    :Afficher le formulaire avec les données actuelles;
+endif
+
+|Administrateur|
+:Modifier les caractéristiques (Rôle, Email, etc.);
+
+|Système|
+:Vérifier validité (Format, Unicité email);
+
+if (Caractéristiques valides ?) then (Non)
+    :Afficher message d'erreur;
+    stop
+else (Oui)
+endif
+
+|Administrateur|
+if (Confirmer modification ?) then (Non)
+    |Système|
+    :Afficher "Annulation modification";
+    stop
+else (Oui)
+    |Système|
+    :Mettre à jour l'utilisateur dans la base de données;
+    :Afficher message de confirmation;
+end
+@enduml

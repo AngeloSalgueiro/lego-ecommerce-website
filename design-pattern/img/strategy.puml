@@ -1,0 +1,54 @@
+@startuml strategy
+skinparam ClassAttributeIconSize 0
+
+
+
+enum DiscountType {
+    {static} PERCENTAGE
+    {static} FIXED
+}
+
+class Product {
+    -id: Int
+    -slug: String
+    -name: String
+    -description: String
+    -price: Double
+    -stock: Int
+    -createdAt: Date
+    -discount_value: Double
+    +setDiscountStrategy(strategy : DiscountStrategyInterface)
+    -buildDiscountStrategy()
+    +getDiscountStrategy(): DiscountStrategyInterface
+    +getFinalPrice(): Double
+}
+
+DiscountType "1\n-discount_type" o--- "0..*" Product : applies
+
+
+interface DiscountStrategyInterface {
+    +calculate(price: Double): Double
+}
+
+DiscountStrategyInterface "0..1\n-discount_strategy" o--- "0..*"  Product : calculate
+
+class NoDiscountStrategy {
+    +<<create>>(): NoDiscountStrategy
+}
+
+class PercentageDiscountStrategy {
+    -percent: Double
+    +<<create>>(percent: Double): PercentageDiscountStrategy
+}
+
+class FixedAmountDiscountStrategy {
+    -amount: Double
+    +<<create>>(amount: Double): FixedAmountDiscountStrategy
+}
+
+DiscountStrategyInterface <|.. NoDiscountStrategy
+DiscountStrategyInterface <|.. PercentageDiscountStrategy
+DiscountStrategyInterface <|.. FixedAmountDiscountStrategy
+
+@enduml
+

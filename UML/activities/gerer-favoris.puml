@@ -1,0 +1,17 @@
+@startuml gerer-favoris
+title Gérer les favoris
+
+|Utilisateur|
+start
+:Sélectionner le bouton des favoris;
+
+|Système|
+if (Le produit est déjà présent dans les favoris ?) then (oui)
+    :Supprimer le produit de la liste des favoris;
+else (non)
+    :Ajouter le produit à la liste des favoris;
+endif
+:Afficher un message de confirmation;
+
+end
+@enduml

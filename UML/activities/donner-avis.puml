@@ -1,0 +1,40 @@
+@startuml donner-avis
+title Donner un avis
+
+|Client|
+start
+:Ouvrir l'espace commandes;
+:Sélectionner une commande;
+
+|Système|
+:Vérifier si avis déjà existant;
+
+if (Avis déjà donné ?) then (oui)
+    :Afficher "Vous avez déjà noté ce produit";
+    stop
+else (non)
+endif
+
+|Client|
+repeat :Remplir note + commentaire;
+:Cliquer sur "Envoyer";
+
+|Système|
+:Analyser le contenu (Filtre insultes/spam);
+
+if (Contenu conforme ?) then (oui)
+    :Enregistrer l'avis;
+    :Lier à la commande et au client;
+    :Recalculer la note moyenne du produit;
+    :Afficher "Merci pour votre avis !";
+    stop
+else (non)
+    :Afficher erreur "Contenu non valide";
+    :Proposer de corriger le texte;
+endif
+
+|Client|
+repeat while (Nouvelle tentative ?) is (Oui) not (Abandon)
+
+stop
+@enduml

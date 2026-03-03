@@ -1,0 +1,86 @@
+@startuml class-diagram
+skinparam ClassAttributeIconSize 0
+title Diagrame de classes d'analyse
+
+class Admin {
+    -id: Int
+    -active: Boolean
+    -username: String
+    -hashedPassword: String
+    -createdAt: Date
+}
+
+enum Category {
+    {static} CITY
+    {static} TECHNIC
+    {static} STARWARS
+}
+
+class Product {
+    -id: Int
+    -slug: String
+    -name: String
+    -description: String
+    -price: Double
+    -stock: Int
+    -createdAt: Date
+}
+
+class ProductImage {
+    position: Int
+    url: String
+}
+
+class User {
+    -id: Int
+    -firstName: String
+    -lastName: String
+    -email: String
+    -hashedPassword: String
+    -phoneNumber: Int?
+    -address: String?
+    -zipCode: String?
+    -city: String?
+    -paymentToken: String
+    -marketingConsent: Boolean
+    -createdAt: Date
+}
+
+class Favorite {}
+
+class Cart {
+    -quantity: Int
+}
+
+class Order {
+    -id: Int
+    -createdAt: Date
+}
+
+class SubOrder {
+    -quantity: Int
+}
+
+class Review {
+    -rating : Int
+    -message : String
+}
+
+Admin "1\n-createdBy" o--- "0..*" Product : references
+
+Category "1\n-category" o--- "0..*" Product : belongs
+Product "1\n-productId" o--- "0..*" ProductImage : describes
+
+Product "1\n-productId" o--- "0..*" Favorite : concerns
+User "1\n-userId" o--- "0..*" Favorite : references
+
+Product "1\n-productId" o--- "0..*" Cart : concerns
+User "1\n-userId" o--- "0..*" Cart : references
+
+Product "1\n-productId" o--- "0..*" Review : concerns
+User "1\n-userId" o--- "0..*" Review : references
+
+Product "1\n-productId" o-up-- "0..*" SubOrder : concerns
+User "1\n-userId" o-up-- "0..*" Order : references
+Order "1\n-orderId" o-up-- "0..*" SubOrder : composes
+@enduml

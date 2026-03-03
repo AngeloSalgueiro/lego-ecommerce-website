@@ -1,0 +1,30 @@
+@startuml ajouter-utilisateurs
+title Ajouter un utilisateur
+
+|Administrateur|
+start
+:Saisir les informations du compte
+(Nom, Email, Mot de passe, Rôle);
+
+|Système|
+:Vérifier validité des données
+(Unicité email, format mot de passe);
+
+if (Données valides ?) then (Non)
+    :Afficher message d'erreur;
+    stop
+else (Oui)
+endif
+
+|Administrateur|
+if (Confirmer la création ?) then (Non)
+    |Système|
+    :Afficher "Annulation ajout";
+    stop
+else (Oui)
+    |Système|
+    :Enregistrer l'utilisateur en Base de Données;
+    :Activer le compte immédiatement;
+    :Afficher message de confirmation;
+end
+@enduml

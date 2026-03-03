@@ -1,0 +1,35 @@
+@startuml modifier-infos-persos
+title Modifier informations personnelles
+
+|Utilisateur authentifié|
+start
+:Accéder à la rubrique "Mon Profil";
+
+|Système|
+:Récupérer les données utilisateur en BDD;
+:Afficher la page avec les différentes informations de l'utilisateur;
+|Utilisateur authentifié|
+:Accéder informations personnelles;
+|Système|
+:Afficher le formulaire pré-rempli\n(Nom, Prénom, Téléphone, email...);
+|Utilisateur authentifié|
+:Modifier les champs souhaités;
+:Cliquer sur "Enregistrer les modifications";
+
+|Système|
+:Vérifier validité des données\n(Format email, champs obligatoires...);
+
+if (Données valides ?) then (Non)
+    :Afficher les erreurs de saisie;
+    note right
+        L'utilisateur reste sur la page
+        pour corriger.
+    end note
+    stop
+else (Oui)
+    :Mettre à jour la fiche utilisateur en BDD;
+    :Afficher message "Profil mis à jour avec succès";
+endif
+
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml consulter-favoris
+title Consulter les favoris
+
+|Client|
+start
+:Cliquer sur le bouton "Mes Favoris";
+
+|Site Web|
+:Récupérer la liste des favoris en BDD;
+if (Liste vide ?) then (oui)
+    :Afficher page "Aucun favori pour le moment";
+    detach
+else (non)
+    :Afficher la liste des produits;
+endif
+end
+@enduml

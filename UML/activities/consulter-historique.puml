@@ -1,0 +1,39 @@
+@startuml consulter-historique
+title Consulter l'historique des commandes
+
+|Utilisateur authentifié|
+start
+:Accéder à la rubrique "Mes Commandes";
+
+|Système|
+:Récupérer la liste des commandes associées au compte;
+
+if (Historique vide ?) then (Oui)
+    :Afficher message "Aucune commande passée";
+    stop
+else (Non)
+    :Afficher la liste des commandes résumée;
+    note right
+        Affiche : Date, Numéro, Montant, Statut
+        (Trié par date décroissante)
+    end note
+endif
+
+|Utilisateur authentifié|
+:Cliquer sur "Voir détails" d'une commande spécifique;
+
+|Système|
+:Récupérer les lignes de produits et infos livraison;
+:Afficher le détail complet de la commande;
+
+|Utilisateur authentifié|
+:Consulter les informations;
+note right
+    Point de départ pour :
+    - Annuler commande (si éligible)
+    - Donner un avis (si livrée)
+    - Télécharger facture
+end note
+
+stop
+@enduml

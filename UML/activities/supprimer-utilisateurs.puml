@@ -1,0 +1,28 @@
+@startuml supprimer-utilisateurs
+title Supprimer un utilisateur
+
+|Administrateur|
+start
+:Sélectionner un utilisateur à supprimer;
+
+|Système|
+:Vérifier existence et historique d'achats;
+
+if (Utilisateur existe ?) then (Non)
+    :Afficher message "Utilisateur introuvable";
+    stop
+else (Oui)
+    :Afficher avertissement irréversible;
+endif
+
+|Administrateur|
+if (Confirmer la suppression ?) then (Non)
+    |Système|
+    :Afficher "Opération annulée";
+    stop
+else (Oui)
+    |Système|
+    :Supprimer physiquement de la BDD;
+    :Afficher "Compte supprimé avec succès";
+end
+@enduml

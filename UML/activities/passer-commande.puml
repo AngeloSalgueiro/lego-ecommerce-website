@@ -1,0 +1,45 @@
+@startuml passer-commande
+title Passer commande
+
+|Utilisateur|
+start
+:Cliquer sur "Passer la commande";
+
+' --- Bloc Pré-requis ---
+if (Utilisateur connecté ?) then (Non)
+    :Appeler sous-processus "Se connecter";
+    note right: Sous-diagramme Authentification
+else (Oui)
+endif
+
+|Système|
+:Vérifier complétude du profil;
+if (Adresse livraison valide ?) then (Non)
+    :Appeler sous-processus "Gérer adresses";
+else (Oui)
+endif
+
+:Calculer montant total (Panier + Frais de port);
+:Afficher le Récapitulatif de commande;
+
+|Utilisateur|
+:Valider le récapitulatif;
+
+:Exécuter **"Payer Commande"**;
+note right: Appel du diagramme Payer commande
+
+|Système|
+if (Paiement réussi ?) then (Non / Annulé)
+    :Afficher "Commande non finalisée";
+    stop
+else (Oui)
+    ' --- Finalisation ---
+    :Enregistrer la commande (Statut: Payée);
+    :Décrémenter les stocks;
+    :Vider le panier;
+    :Envoyer email de confirmation;
+    :Afficher page de succès;
+endif
+
+stop
+@enduml

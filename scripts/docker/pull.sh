@@ -1,0 +1,1 @@
+docker cp php:/var/www/html/. data/

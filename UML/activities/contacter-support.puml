@@ -1,0 +1,42 @@
+@startuml contacter-support
+title Processus de Support
+
+|Client|
+start
+:Remplir le formulaire de contact;
+:Cliquer sur "Envoyer";
+
+|Système|
+:Vérifier les données du formulaire;
+if (Données valides ?) then (non)
+    :Afficher erreur;
+    stop
+else (oui)
+    :Créer un Ticket (Statut: "Nouveau");
+    :Envoyer Email de confirmation (avec N° Ticket);
+endif
+
+|Support|
+:Recevoir notification nouveau ticket;
+repeat :Analyser le ticket;
+    if (Besoin d'info ?) then (Oui)
+        :Changer statut : "En attente Client";
+        :Envoyer demande au client;
+        |Client|
+        :Recevoir notification;
+        :Fournir les informations;
+        |Support|
+    else (Non)
+        :Traiter la demande;
+        :Rédiger la solution;
+    endif
+repeat while (Problème résolu ?) is (Non) not (Oui)
+
+:Changer statut : "Fermé";
+:Notifier la résolution;
+
+|Client|
+:Recevoir notification de clôture;
+:Consulter la réponse finale;
+stop
+@enduml

@@ -1,0 +1,135 @@
+@startuml authentification
+title Authentification
+
+|#AntiqueWhite|Utilisateur|
+start
+:Ouvrir la page de connexion;
+
+if (Choix de l'action ?) then (Se connecter)
+    repeat
+        |Utilisateur|
+        :Saisir email et mot de passe;
+        :Cliquer "Se connecter";
+
+    |#LightBlue|Frontend|
+    :Valider champs requis 
+    et format de l'email;
+    
+    if (Champs valides ?) then (oui)
+        |#LightGreen|Backend|
+        :Recevoir requette connexion
+        {email, password};
+        :Normaliser l'email;
+        
+        if (Compte trouvé ?) then (oui)
+            :Vérifier le hash 
+            du mot de passe;
+            
+            if (Mot de passe correct ?) then (oui)
+                :Créer session 
+                et payload utilisateur;
+                :Répondre 200 
+                {user, session};
+                
+                |Frontend|
+                :Stocker la session dans 
+                un cookie sécurisé;
+                
+                |Utilisateur|
+                :Redirection vers 
+                l'accueil/panier;
+                
+                stop
+                
+            else (non)
+                |Backend|
+                :Répondre 401 
+                "Identifiants invalides";
+            endif
+            
+        else (non)
+            |Backend|
+            :Répondre 401 
+            "Identifiants invalides";
+        endif
+        
+        |Frontend|
+        :Afficher "Email ou mot de 
+        passe incorrect";
+        
+    else (non)
+        |Frontend|
+        :Afficher erreurs de formulaire
+        (champs manquants/format);
+    endif
+
+    |Utilisateur|
+    repeat while (Réessayer ?) is (oui) not (non)
+
+else (S'inscrire)
+    repeat
+        |Utilisateur|
+        :Saisir nom, prénom, email,
+        mot de passe;
+        :Cliquer "S'inscrire";
+
+        |#LightBlue|Frontend|
+        :Valider champs requis,
+        format email et force du mot de passe;
+        
+        if (Champs valides ?) then (oui)
+            if (Mots de passe identiques ?) then (oui)
+                |#LightGreen|Backend|
+                :Recevoir requette inscription
+                {nom, prénom, email, password};
+                :Normaliser l'email;
+                
+                if (Email déjà utilisé ?) then (non)
+                    :Hasher le mot de passe;
+                    :Créer le compte utilisateur
+                    dans la base de données;
+                    :Créer session
+                    et payload utilisateur;
+                    :Répondre 201
+                    {user, session};
+                    
+                    |Frontend|
+                    :Stocker la session dans
+                    un cookie sécurisé;
+                    
+                    |Utilisateur|
+                    :Redirection vers
+                    l'accueil/panier;
+                    
+                    stop
+                    
+                else (oui)
+                    |Backend|
+                    :Répondre 409
+                    "Email déjà utilisé";
+                    
+                    |Frontend|
+                    :Afficher "Un compte existe
+                    déjà avec cet email";
+                endif
+                
+            else (non)
+                |Frontend|
+                :Afficher "Les mots de passe
+                ne correspondent pas";
+            endif
+            
+        else (non)
+            |Frontend|
+            :Afficher erreurs de formulaire
+            (champs manquants/format);
+        endif
+
+        |Utilisateur|
+    repeat while (Réessayer ?) is (oui) not (non)
+    
+endif
+
+|Utilisateur|
+stop
+@enduml

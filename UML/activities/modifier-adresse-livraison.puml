@@ -1,0 +1,41 @@
+@startuml modifier-adresse-livraison
+title Modifier une adresse de livraison
+
+|Utilisateur authentifié|
+start
+:Accéder à la rubrique "Mes Adresses";
+
+|Système|
+:Récupérer la liste des adresses enregistrées;
+:Afficher la liste des adresses;
+
+|Utilisateur authentifié|
+:Cliquer sur "Modifier" sur l'adresse concernée;
+
+|Système|
+:Afficher le formulaire pré-rempli
+(Rue, Code Postal, Ville, Pays...);
+
+|Utilisateur authentifié|
+repeat
+    :Modifier les champs souhaités;
+    :Cliquer sur "Enregistrer";
+
+    |Système|
+    :Vérifier la validité des données
+    (Format Code Postal, Champs obligatoires);
+
+    if (Données valides ?) then (Non)
+        :Afficher message d'erreur explicite;
+        note right
+            Ex: "Code postal invalide"
+        end note
+    else (Oui)
+        :Mettre à jour l'adresse en BDD;
+        :Afficher message "Adresse modifiée avec succès";
+        stop
+    endif
+repeat while (Nouvelle tentative ?) is (Correction)
+
+stop
+@enduml

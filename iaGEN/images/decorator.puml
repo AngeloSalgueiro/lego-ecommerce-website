@@ -1,0 +1,45 @@
+@startuml decorator
+abstract class Produit {
+  - id: int
+  - nom: String
+  - prix: double
+  + getId(): int
+  + getNom(): String
+  + getPrix(): double
+  + setNom(nom: String): void
+  + setPrix(prix: double): void
+}
+
+abstract class ProduitDecorator {
+  - produit: Produit
+  + getId(): int
+  + getNom(): String
+  + getPrix(): double
+  + setNom(nom: String): void
+  + setPrix(prix: double): void
+}
+
+class PromotionDecorator {
+  - produit: Produit
+  - reduction: double
+  + getId(): int
+  + getNom(): String
+  + getPrix(): double
+  + setNom(nom: String): void
+  + setPrix(prix: double): void
+}
+
+class OptionDecorator {
+  - produit: Produit
+  - option: String
+  + getId(): int
+  + getNom(): String
+  + getPrix(): double
+  + setNom(nom: String): void
+  + setPrix(prix: double): void
+}
+
+Produit <|-- ProduitDecorator
+ProduitDecorator <|-- PromotionDecorator
+ProduitDecorator <|-- OptionDecorator
+@enduml

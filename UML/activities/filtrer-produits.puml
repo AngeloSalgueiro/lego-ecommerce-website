@@ -1,0 +1,26 @@
+@startuml filtrer_produits
+title Filtrer produits
+
+|Client|
+start
+:Cliquer sur le catalogue des produits;
+
+|Serveur|
+:Récupérer tous les produits;
+:Afficher la page catalogue complète;
+
+|Client|
+:Sélectionner des critères (Prix, Catégorie...);
+:Cliquer sur "Filtrer";
+
+|Serveur|
+:Appliquer les filtres sur la liste;
+
+if (Des produits correspondent ?) then (oui)
+    :Afficher la liste mise à jour;
+else (non)
+    :Afficher message "Aucun produit trouvé";
+endif
+
+stop
+@enduml

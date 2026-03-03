@@ -1,0 +1,24 @@
+@startuml observer
+interface Observateur {
+  + mettreAJour(message: String): void
+}
+
+class Sujet {
+  - observateurs: List<Observateur>
+  + ajouterObservateur(observateur: Observateur): void
+  + supprimerObservateur(observateur: Observateur): void
+  + notifierObservateurs(message: String): void
+}
+
+class NotificationEmail {
+  + mettreAJour(message: String): void
+}
+
+class NotificationSMS {
+  + mettreAJour(message: String): void
+}
+
+Sujet -> Observateur
+Observateur <|.. NotificationEmail
+Observateur <|.. NotificationSMS
+@enduml

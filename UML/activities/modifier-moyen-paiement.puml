@@ -1,0 +1,46 @@
+@startuml modifier-paiement
+title Modifier un moyen de paiement
+
+|Utilisateur authentifié|
+start
+:Accéder à la rubrique "Mes Cartes Bancaires";
+
+|Système|
+:Récupérer les cartes enregistrées;
+:Afficher la liste des cartes (Numéros masqués **** 1234);
+
+|Utilisateur authentifié|
+:Cliquer sur "Modifier" (icône crayon) sur une carte;
+
+|Système|
+:Afficher le formulaire d'édition;
+note right
+    Le numéro de carte (PAN) est affiché
+    en lecture seule (Grisé).
+    Seule la date d'expiration ou le nom
+    sont modifiables.
+end note
+
+|Utilisateur authentifié|
+repeat
+    :Mettre à jour la date d'expiration;
+    :Cliquer sur "Enregistrer";
+
+    |Système|
+    :Vérifier la validité de la date;
+    note right: La date doit être > Date du jour
+
+    if (Date valide ?) then (Non)
+        :Afficher message "Carte expirée ou date invalide";
+        note right
+            Le système demande de corriger
+        end note
+    else (Oui)
+        :Mettre à jour les informations en BDD;
+        :Afficher message "Carte mise à jour avec succès";
+        stop
+    endif
+repeat while (Correction nécessaire ?) is (Oui)
+
+stop
+@enduml

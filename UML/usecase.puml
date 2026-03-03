@@ -1,0 +1,38 @@
+@startuml use-case-diagram
+left to right direction
+
+:Administrateur: as admin
+:Utilisateur: as user
+:Utilisateur \nauthentifié: as auth
+
+auth --|> user
+
+rectangle "Interactions site web"{
+    admin -- (Ajouter produit) 
+    admin -- (Modifier produit) 
+    admin -- (Supprimer produit) 
+
+    admin -- (Ajouter utilisateur) 
+    admin -- (Modifier utilisateur) 
+    admin -- (Supprimer utilisateur) 
+
+    user -- (Contacter support)
+    user -- (Consulter produits)
+    user -- (Gérer panier)
+    user -- (S'authentifier)
+
+    (Consulter produits) ..> (Chercher / Filter produits) : <<include>>
+
+    auth -- (Modifier informations personnelles)
+    auth -- (Modifier adresses de livraison)
+    auth -- (Modifier moyens de paiement)
+    auth -- (Consulter favoris)
+    auth -- (Gérer favoris)
+    auth -- (Passer commande)
+    auth -- (Donner avis)
+    auth -- (Consulter historique de commande)
+    auth -- (Supprimer compte)
+    (Consulter historique de commande) ..> (Annuler commande) : <<extend>>
+    (Passer commande) ..> (Payer commande) : <<include>>
+}
+@enduml

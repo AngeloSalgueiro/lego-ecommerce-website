@@ -1,0 +1,17 @@
+@startuml annuler-commande
+title Annuler une commande
+|Client|
+start
+:Cliquer sur "Annuler commande";
+if (Confirmer annulation ?) then (non)
+  stop
+else (oui)
+endif
+
+|Serveur|
+:Supprimer la commande de la base de données;
+:Incrémenter le stock des produits;
+:Ajouter entrée dans l'historique client;
+:Afficher "Commande annulée avec succès";
+stop
+@enduml

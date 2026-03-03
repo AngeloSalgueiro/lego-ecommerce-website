@@ -1,0 +1,40 @@
+@startuml gerer-panier
+title Gérer le panier
+
+|Utilisateur|
+start
+:Décider d'une action;
+
+if (Action choisie ?) then (Ajouter un article)
+    ' --- BRANCHE AJOUT (Votre logique existante) ---
+    :Choisir quantité;
+    :Cliquer sur "Ajouter au panier";
+
+    |Système|
+    :Vérifier disponibilité du stock;
+    if (Stock suffisant ?) then (non)
+        :Afficher message "Stock insuffisant";
+        stop
+    else (oui)
+        if (Le produit est déjà dans le panier ?) then (oui)
+            :Augmenter la quantité de l'article;
+        else (non)
+            :Insérer le produit dans le panier;
+        endif
+        :Afficher un message de confirmation;
+        stop
+    endif
+
+else (Supprimer un article)
+    ' --- BRANCHE SUPPRESSION (Nouvelle logique) ---
+    :Accéder au panier;
+    :Cliquer sur "Supprimer" (Corbeille) sur une ligne;
+
+    |Système|
+    :Retirer l'article de la liste du panier;
+    :Recalculer le montant total du panier;
+    :Mettre à jour l'affichage du panier;
+    stop
+endif
+
+@enduml

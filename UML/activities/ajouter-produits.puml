@@ -1,0 +1,32 @@
+@startuml ajouter-produits
+title Ajouter un produit du catalogue
+
+|Administrateur|
+start
+:Saisir les données du produit\n(Nom, Prix, Images, Stock);
+
+|Système|
+:Vérifier le format des données;
+
+if (Données valides ?) then (Non)
+    :Afficher les erreurs de saisie;
+    stop
+else (Oui)
+    :Préparer et Afficher le récapitulatif;
+endif
+
+|Administrateur|
+if (Valider la création ?) then (Annuler)
+    |Système|
+    :Annuler la procédure;
+    stop
+else (Confirmer)
+    |Système|
+    :Enregistrer le produit en Base de Données;
+    'On pourrait ajouter ici un check de succès technique
+    :Générer la page du produit;
+    :Afficher message "Produit créé avec succès";
+endif
+
+stop
+@enduml

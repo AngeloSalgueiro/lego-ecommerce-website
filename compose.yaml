@@ -1,0 +1,11 @@
+services:
+  web:
+    container_name: php
+    build:
+      context: app_php
+      target: builder
+    ports:
+      - '8080:80'
+      - '8081:81'
+    volumes:
+      - ./app_php/data/default.conf:/etc/apache2/sites-enabled/000-default.conf:ro

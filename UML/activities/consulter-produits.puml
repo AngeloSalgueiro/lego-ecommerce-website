@@ -1,0 +1,27 @@
+@startuml consulter-produits
+title Consulter les Produits
+
+|Client|
+start
+:Cliquer sur un produit;
+
+|Site Web|
+:Charger la fiche produit;
+:Vérifier le stock;
+
+if (Produit en stock ?) then (non)
+    :Afficher "Rupture de stock";
+    stop
+else (oui)
+    :Afficher détails complets;
+endif
+
+if (Filtre produits ?) then (non)
+    end
+else (oui)
+    :Exécuter **"filtrer produit"**;
+    note right: Appel du diagramme Filtrer produit
+
+
+end
+@enduml

@@ -1,0 +1,45 @@
+@startuml modifier-produits
+title Modifier un produit du catalogue
+
+|Administrateur|
+start
+:Sélectionner un produit à modifier;
+
+|Système|
+:Chercher produit dans le catalogue;
+
+if (Produit présent ?) then (Non)
+    ' CORRECTION : Le système affiche l'erreur
+    :Afficher message "Produit introuvable";
+    stop
+else (Oui)
+    ' AMÉLIORATION : On affiche les données actuelles
+    :Afficher formulaire pré-rempli;
+endif
+
+|Administrateur|
+:Modifier les caractéristiques souhaitées;
+
+|Système|
+:Vérifier validité des nouvelles données;
+
+if (Caractéristiques valides ?) then (Non)
+    ' CORRECTION : Le système affiche l'erreur
+    :Afficher message d'erreur de saisie;
+    stop
+else (Oui)
+endif
+
+|Administrateur|
+if (Confirmer modification ?) then (Non)
+    |Système|
+    ' CORRECTION : Le système confirme l'annulation
+    :Afficher "Annulation modification";
+    stop
+else (Oui)
+    |Système|
+    :Mettre à jour le produit dans la base de données;
+    ' CORRECTION : Le système confirme le succès
+    :Afficher message de confirmation;
+end
+@enduml

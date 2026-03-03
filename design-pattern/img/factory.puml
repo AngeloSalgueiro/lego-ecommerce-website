@@ -1,0 +1,44 @@
+@startuml factory
+
+abstract class BaseController {
+    # helpers : string[]
+    + initController(request : RequestInterface, response : ResponseInterface, logger : LoggerInterface) : void
+}
+
+class AdminController {
+    + index() : string
+    + products() : string
+    + createProduct() : string
+    + storeProduct() : RedirectResponse
+    + editProduct(id : string) : string
+    + updateProduct(id : string) : RedirectResponse
+    + deleteProduct(id : string) : RedirectResponse
+    + restoreProduct(id : string) : RedirectResponse
+    + getSlugFromName(name : string) : string
+}
+
+class ProductFactory {
+    + {static} create(data : array) : Product
+    - {static} generateSlug(name : string) : string
+}
+
+class Product {
+    + fill(data : array)
+}
+
+class ProductModel {
+    + save(entity : object) : bool
+    + update(id : string, data : array) : bool
+    + delete(id : string)
+    + find(id : string) : object
+    + findAll() : array
+}
+
+AdminController -up-|> BaseController
+
+AdminController "1" -- "1\n-productModel" ProductModel : has >
+AdminController .down.> ProductFactory : uses >
+ProductFactory ..> Product : creates >
+ProductModel .down.> Product : persists >
+
+@enduml
